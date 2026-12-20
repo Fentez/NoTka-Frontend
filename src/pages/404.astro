@@ -1,0 +1,45 @@
+---
+// Served for any missing address (as /a/b/c): every link and file here must start from the root.
+import Base from "../layouts/Base.astro";
+---
+<Base
+  title="NoTka │ 404 — Сторінку не знайдено"
+  description="Сторінку не знайдено — NoTka, ванільний Minecraft-сервер."
+  noindex
+  preview={false}
+  styles={["/static/css/pages/error.css"]}
+>
+  <Fragment slot="head-start">
+    <script is:inline>
+      (function () {
+        var path = window.location.pathname;
+        var legacy = { "/players.html": "/players/", "/rules.html": "/rules/" };
+        if (legacy[path]) {
+          window.location.replace(legacy[path]);
+          return;
+        }
+        var match = path.match(/^\/players\/([^/]+)\/?$/i);
+        if (match && match[1].toLowerCase() !== "profile" && !/\.html?$/i.test(match[1])) {
+          window.location.replace("/players/profile/#" + match[1]);
+        }
+      })();
+    </script>
+  </Fragment>
+
+  <main id="main" class="error-wrapper">
+    <div class="error-card">
+      <div class="error-icon" aria-hidden="true">
+        <span data-px="creeper"></span>
+      </div>
+      <p class="error-code" aria-hidden="true">404</p>
+      <p class="error-subtitle" lang="en">Page Not Found</p>
+      <h1 class="error-title">Ви загубилися у Безодні</h1>
+      <p class="error-desc">
+        Сторінку, яку ви шукаєте, не знайдено або вона була переміщена. Можливо, кріпер підірвав її?
+      </p>
+      <a href="/" class="btn btn-primary">
+        <span class="px-ico" data-px="house" aria-hidden="true"></span> На Головну
+      </a>
+    </div>
+  </main>
+</Base>

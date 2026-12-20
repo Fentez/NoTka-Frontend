@@ -1,0 +1,114 @@
+/* Rules page. */
+.warning-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 14px 22px;
+  border-radius: var(--radius);
+  background: var(--danger-soft);
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--danger) 30%, transparent);
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.rules-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.rule-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 2px dashed var(--line);
+}
+.rule-card:hover .title-icon svg {
+  animation: px-hop 0.5s steps(2);
+}
+.rule-header h2 {
+  font: 700 1.15rem/1.3 var(--display);
+}
+
+.rule-card ul {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 15px;
+}
+.rule-card li {
+  line-height: 1.6;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+.rule-card strong {
+  color: var(--text);
+  margin-right: 5px;
+}
+.rule-num {
+  --s: 2px;
+  display: inline-block;
+  margin-right: 4px;
+  padding: 4px 6px;
+  background: var(--purple-soft);
+  color: var(--pink-text);
+  font: 400 16px/1 var(--pixel);
+  vertical-align: 1px;
+}
+
+.important-note .px-ico {
+  color: var(--accent-2);
+}
+
+.page-title .title-wrap {
+  display: inline-block;
+  max-width: calc(100% - 56px);
+}
+.sp-a {
+  top: 2px;
+  left: -28px;
+}
+.sp-b {
+  --cell: 2px;
+  --spark: var(--blue-text);
+  top: 6px;
+  right: -24px;
+  animation-delay: -0.8s;
+}
+.sp-c {
+  --cell: 2px;
+  --spark: var(--pink-text);
+  right: 28%;
+  bottom: -12px;
+  animation-delay: -1.6s;
+}
+
+.important-note {
+  max-width: 800px;
+  margin: 40px auto 0;
+  padding: 20px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  border-radius: var(--radius);
+  background: linear-gradient(var(--card), var(--card-low));
+  box-shadow: 0 6px 0 var(--edge);
+}
+.important-note p + p {
+  margin-top: 1.6em;
+}
+
+@media (min-width: 768px) {
+  .rules-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .full-width {
+    grid-column: 1 / -1;
+  }
+}

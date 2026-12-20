@@ -1,0 +1,147 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { config } from "../../../config";
+
+const { links } = config;
+---
+<Base
+  title="NoTka │ Профіль гравця"
+  description="Профіль гравця Minecraft-сервера NoTka: 3D-скін і статистика."
+  noindex
+  ogType="profile"
+  preconnect={["https://mc-heads.net"]}
+  styles={["/static/css/pages/profile.css"]}
+  libraries={[
+    {
+      src: "https://cdn.jsdelivr.net/npm/skinview3d@3.4.2/bundles/skinview3d.bundle.js",
+      integrity: "sha384-IpD3xE/jsAa6T7+6PYhg/3FZ+8dAqrFryxJsRs3pCgIYC9b7rUZZbvSMOI1aoQkb",
+    },
+  ]}
+  scripts={["/static/js/skin-viewer.js", "/static/js/profile.js"]}
+  fontAwesome
+  current="players"
+>
+  <main id="main" class="profile-page-wrapper">
+    <div id="error-message" class="error-container" hidden>
+      <span class="px-ico" data-px="question" aria-hidden="true"></span>
+      <h1>Цей гравець у нас не грає</h1>
+      <p>Ми не знайшли гравця з ніком <span id="error-nick" class="highlight-nick"></span>.</p>
+      <a href="/players/" class="btn btn-primary">Повернутися до списку</a>
+    </div>
+
+    <div id="profile-content">
+      <nav class="breadcrumbs anim-fade-down" aria-label="Навігаційний ланцюжок">
+        <a href="/players/" class="bread-link">Гравці</a>
+        <span class="separator px-ico" data-px="arrow" aria-hidden="true"></span>
+        <span class="current-nick" aria-current="page"><span id="bread-nick">Завантаження...</span></span>
+      </nav>
+
+      <div class="profile-container anim-fade-up">
+        <section class="panel profile-hero" aria-labelledby="player-nick">
+          <div class="profile-banner"></div>
+          <div class="profile-hero-body">
+            <img class="profile-avatar" id="profile-avatar" alt="" width="112" height="112" />
+            <div class="profile-identity">
+              <div class="nick-row">
+                <h1 class="player-nick" id="player-nick">Завантаження...</h1>
+              </div>
+              <div class="roles-row">
+                <span class="role-badge">Гравець</span>
+              </div>
+              <p class="profile-meta">
+                <span class="meta-status"><span class="status-dot" aria-hidden="true"></span>Офлайн</span>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <div class="left-column">
+          <div class="skin-card">
+            <div class="skin-wrapper">
+              <canvas id="skin_container" role="img" aria-label="3D-модель скіна гравця"></canvas>
+              <a id="dl-btn" class="dl-skin-btn" title="Завантажити скін" aria-label="Завантажити скін гравця" target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-download" aria-hidden="true"></i>
+              </a>
+            </div>
+            <div class="skin-controls">
+              <button type="button" class="control-btn active" id="btn-walk" aria-pressed="true">
+                <i class="fa-solid fa-person-walking" aria-hidden="true"></i> Ходьба
+              </button>
+              <button type="button" class="control-btn" id="btn-rotate" aria-pressed="false">
+                <i class="fa-solid fa-rotate" aria-hidden="true"></i> Обертання
+              </button>
+            </div>
+          </div>
+
+          <div class="sponsor-big-card">
+            <div class="sp-icon" aria-hidden="true" data-px="star"></div>
+            <div class="sp-title">Спонсорство</div>
+            <div class="sp-text">Дані недоступні</div>
+            <a href={`${links.wiki}/info/donate`} target="_blank" rel="noopener noreferrer" class="gift-link">Підтримати проєкт</a>
+          </div>
+        </div>
+
+        <div class="right-column">
+          <section class="stats-section" aria-labelledby="stats-title">
+            <h2 class="section-title" id="stats-title"><span class="title-icon is-small ti-blue" data-px="chart" aria-hidden="true"></span>Статистика</h2>
+            <div class="primary-stats-grid">
+              <div class="primary-stat-card">
+                <div class="p-icon-large" aria-hidden="true" data-px="calendar"></div>
+                <div>
+                  <div class="p-stat-label">Дата реєстрації</div>
+                  <div class="p-stat-val">—</div>
+                  <div class="p-stat-sub">Немає даних</div>
+                </div>
+              </div>
+              <div class="primary-stat-card">
+                <div class="p-icon-large is-blue" aria-hidden="true" data-px="clock"></div>
+                <div>
+                  <div class="p-stat-label">Награно</div>
+                  <div class="p-stat-val">—</div>
+                  <div class="p-stat-sub">Немає даних</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="stats-divider" role="presentation"></div>
+
+            <div class="secondary-stats-grid">
+              <div class="stat-card">
+                <div class="stat-label"><i class="fa-solid fa-door-open" aria-hidden="true"></i> Сесій</div>
+                <div class="stat-val">—</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label"><i class="fa-solid fa-skull-crossbones" aria-hidden="true"></i> Вбито гравцями</div>
+                <div class="stat-val">—</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label"><i class="fa-solid fa-khanda" aria-hidden="true"></i> Всього смертей</div>
+                <div class="stat-val">—</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label"><i class="fa-solid fa-spider" aria-hidden="true"></i> Вбито мобів</div>
+                <div class="stat-val">—</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> На елітрах</div>
+                <div class="stat-val">—</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label"><i class="fa-solid fa-person-running" aria-hidden="true"></i> Бігом</div>
+                <div class="stat-val">—</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label"><i class="fa-solid fa-shoe-prints" aria-hidden="true"></i> Пішки</div>
+                <div class="stat-val">—</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label"><i class="fa-solid fa-water" aria-hidden="true"></i> Вплав</div>
+                <div class="stat-val">—</div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</Base>

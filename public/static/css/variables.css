@@ -1,0 +1,124 @@
+/* Colours, sizes and fonts of the light and dark themes. */
+:root {
+  color-scheme: light;
+
+  --bg: #faf6fd;
+  --card: #fff;
+  --card-low: #fdf8fd;
+  --soft: #f5eefb;
+  --text: #1d1933;
+  --muted: #5b5674;
+  --line: #ece3f4;
+  --edge: #e6dcf1;
+  --edge-strong: #d6c9e7;
+
+  --pink: #b51fd2;
+  --pink-edge: #7f1596;
+  --pink-soft: #f7e4fc;
+  --blue: #1a73d9;
+  --blue-edge: #1257a8;
+  --blue-soft: #e1eeff;
+  --green: #4caf5a;
+  --green-edge: #34853f;
+  --green-soft: #e2f4e4;
+  --purple-soft: #efe6ff;
+  --yellow-soft: #fff4d6;
+  --pink-text: var(--pink);
+  --blue-text: var(--blue);
+  --green-text: var(--green-edge);
+  --yellow-text: #b7791f;
+  --pink-soft-edge: #ecc7f6;
+  --blue-soft-edge: #c2dcfb;
+  --yellow-soft-edge: #f3dfa6;
+  --green-soft-edge: #bfe5c4;
+  --open-edge: #e3b8ef;
+  --hover: rgb(255 255 255 / 70%);
+  --shade: 55 40 120;
+  --idle: #a7a2b8;
+  --bad: #e0354b;
+
+  --sky-top: #d8eaff;
+  --sky-low: #fde4f3;
+  --cloud: #fff;
+  --cloud-back: rgb(255 255 255 / 55%);
+  --grass: var(--green);
+  --grass-top: #86d68f;
+  --icing: rgb(255 255 255 / 26%);
+  --spark-gold: #ffb627;
+
+  --display: "Unbounded", system-ui, sans-serif;
+  --sans: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pixel: "Tiny5", ui-monospace, monospace;
+  --s: 4px;
+  --cube: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2'%3E%3Cpath d='M1 0L2 .5 1 1 0 .5Z' fill='%23f27cff'/%3E%3Cpath d='M0 .5L1 1V2L0 1.5Z' fill='%23d446e7'/%3E%3Cpath d='M1 1L2 .5V1.5L1 2Z' fill='%23b332c5'/%3E%3C/svg%3E");
+
+  --surface: var(--card);
+  --surface-alt: var(--soft);
+  --border: var(--line);
+  --text-muted: var(--muted);
+  --accent: var(--pink);
+  --accent-hover: var(--pink-edge);
+  --on-accent: #fff;
+  --accent-text: var(--pink-text);
+  --accent-2: var(--blue-text);
+  --danger: #c0313c;
+  --gold: #8a5c00;
+  --discord: #5865f2;
+
+  --shadow-float: 0 18px 36px -16px rgb(var(--shade) / 40%);
+
+  --radius: 12px;
+  --radius-lg: 16px;
+
+  --z-navbar: 100;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #100d1d;
+  --card: #1c1931;
+  --card-low: #191630;
+  --soft: #262241;
+  --text: #eeebff;
+  --muted: #aba5c7;
+  --line: #2e2a4d;
+  --edge: #0a0815;
+  --edge-strong: #06050d;
+
+  --pink-soft: #3a1a49;
+  --blue-soft: #15305a;
+  --green-soft: #173d24;
+  --purple-soft: #2b2450;
+  --yellow-soft: #3b3118;
+  --pink-text: #ee82ff;
+  --blue-text: #74baff;
+  --green-text: #73dc86;
+  --yellow-text: #ffcf5c;
+  --pink-soft-edge: #24102f;
+  --blue-soft-edge: #0b1d3a;
+  --yellow-soft-edge: #251e0d;
+  --green-soft-edge: #0d2717;
+  --open-edge: var(--pink-edge);
+  --hover: rgb(255 255 255 / 7%);
+  --shade: 0 0 0;
+  --idle: #6f6a8a;
+  --bad: #ff5a6e;
+
+  --sky-top: #161335;
+  --sky-low: #2a1745;
+  --cloud: #2b2553;
+  --cloud-back: rgb(255 255 255 / 5%);
+  --grass-top: #6cc678;
+  --icing: rgb(255 255 255 / 16%);
+  --spark-gold: #ffd36b;
+
+  --danger: #ff7b7b;
+  --gold: #f2c14e;
+}
+
+:root {
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --danger-soft: color-mix(in srgb, var(--danger) 14%, transparent);
+  --border-strong: color-mix(in srgb, var(--text-muted) 65%, var(--border));
+}

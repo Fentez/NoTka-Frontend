@@ -1,0 +1,287 @@
+---
+import Base from "../layouts/Base.astro";
+import { config } from "../config";
+
+const { links, server } = config;
+
+const site = `${config.siteUrl}/`;
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${site}#website`,
+      url: site,
+      name: "NoTka",
+      inLanguage: "uk",
+      publisher: { "@id": `${site}#organization` },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${site}#organization`,
+      name: "NoTka",
+      url: site,
+      logo: `${config.siteUrl}/static/img/logo.webp`,
+      sameAs: [links.discord, links.tiktok],
+    },
+  ],
+};
+---
+<Base
+  title="NoTka │ Ванільний Minecraft-сервер"
+  description="NoTka — унікальний Vanilla+ Minecraft-сервер із творчим і дружнім ком’юніті. У нас немає приватів, є власний сайт, мапа та своя історія, а найголовніше — наші гравці."
+  path="/"
+  styles={["/static/css/pages/home.css"]}
+  scripts={["/static/js/home.js"]}
+  current="home"
+  clouds={false}
+>
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData, null, 2)}></script>
+  </Fragment>
+
+  <main id="main">
+    <section class="hero">
+      <div class="sky-clouds" aria-hidden="true">
+        <span class="sky-cloud sc-1" data-px="cloud" data-px-scale="2"></span>
+        <span class="sky-cloud sc-2" data-px="cloud"></span>
+        <span class="sky-cloud sc-3" data-px="cloud" data-px-scale="2"></span>
+        <span class="sky-cloud sc-4" data-px="cloud"></span>
+      </div>
+      <div class="wrap hero-in">
+        <div class="hero-text">
+          <p class="eyebrow"><span class="eyebrow-icon" data-px="eighth" aria-hidden="true"></span>Ванільний сервер</p>
+          <div class="title-wrap">
+            <h1 class="hero-title" data-wave><span class="title-letters" aria-hidden="true"><span class="t1"><span class="ch" style="--i: 0">N</span><span class="ch" style="--i: 1">o</span></span><span class="t2"><span class="ch" style="--i: 2">T</span><span class="ch" style="--i: 3">k</span><span class="ch" style="--i: 4">a</span></span></span><span class="visually-hidden">NoTka — ванільний Minecraft-сервер</span></h1>
+            <span class="sparkle sp-1" data-px="sparkle" aria-hidden="true"></span>
+            <span class="sparkle sp-2" data-px="sparkle" aria-hidden="true"></span>
+            <span class="sparkle sp-3" data-px="sparkle" aria-hidden="true"></span>
+          </div>
+          <p class="lead">Майнкрафт сервер. Поринь у світ контенту та творчості!</p>
+          <div class="actions">
+            <a class="btn btn-main" href={links.discord} target="_blank" rel="noopener noreferrer">Подати заявку <span class="btn-arrow" data-px="arrow"></span></a>
+            <a class="btn" href="#about">Про сервер <span class="btn-arrow arrow-down" data-px="arrow"></span></a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <span class="iso-float iso-float-1" data-iso="cube" data-mat="mallow" aria-hidden="true"></span>
+          <span class="iso-float iso-float-2" data-iso="cube" data-mat="mallowPink" aria-hidden="true"></span>
+          <span class="iso-float iso-float-3" data-iso="cube" data-mat="mallowBlue" aria-hidden="true"></span>
+          <div class="island-wrap">
+            <div class="iso-island" data-iso="island" aria-hidden="true"></div>
+            <span class="petals" data-petals aria-hidden="true"></span>
+            <span class="fireflies" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="server" aria-labelledby="server-title">
+      <div class="wrap">
+        <div class="server-card" data-server data-state="checking">
+          <img class="server-icon" src="/static/img/logo.webp" alt="" width="64" height="64" />
+          <div class="server-info">
+            <h2 class="server-name" id="server-title">NoTka <span class="server-ver">{server.version}</span></h2>
+            <p class="server-motd">Ванільний сервер</p>
+          </div>
+          <button class="server-ip" type="button" data-copy={server.address}>
+            <span class="server-ip-text" data-copy-text>{server.address}</span>
+            <span class="server-ip-hint" data-copy-label>копіювати</span>
+          </button>
+          <p class="server-online">
+            <span class="server-dot" aria-hidden="true"></span>
+            <span data-online-text>Перевірка…</span>
+            <span class="server-count" data-online-count></span>
+          </p>
+          <ul class="server-players" data-players aria-label="Гравці онлайн" hidden></ul>
+        </div>
+        <p class="visually-hidden" role="status" data-copy-status></p>
+      </div>
+    </section>
+
+    <section class="section perks" aria-labelledby="perks-title">
+      <div class="wrap">
+        <h2 class="section-title" id="perks-title"><span class="title-icon" data-px="heart" aria-hidden="true"></span>Переваги</h2>
+        <ul class="perk-list">
+          <li class="perk">
+            <span class="perk-icon" data-px="heart"></span>
+            <h3>Ми добрі</h3>
+            <p>У нас дуже дружне ком’юніті — всі знають один одного та завжди готові підтримати.</p>
+          </li>
+          <li class="perk">
+            <span class="perk-icon" data-px="lock"></span>
+            <h3>Без ліцензії</h3>
+            <p>На NoTka можна грати як з ліцензійної версії, так і з піратки.</p>
+          </li>
+          <li class="perk">
+            <span class="perk-icon" data-px="coin"></span>
+            <h3>Повністю безкоштовно</h3>
+            <p>NoTka — це повністю безкоштовний проєкт. Власник самостійно оплачує всі витрати на утримання та роботу сервера, а гравці допомагають йому в цьому добровільними донатами та купівлею спонсорства.</p>
+          </li>
+          <li class="perk">
+            <span class="perk-icon" data-px="leaf"></span>
+            <h3>Атмосфера</h3>
+            <p>Чиста ваніль з невеликими механіками для кращого ігрового досвіду.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section gallery-section" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <h2 class="section-title" id="gallery-title"><span class="title-icon ti-blue" data-px="camera" aria-hidden="true"></span>Скріншоти</h2>
+        <div class="gallery" data-gallery>
+          <div class="gallery-shell">
+            <div class="gallery-frame">
+              <img data-gallery-main src="/static/img/main-2.webp" alt="Двоє гравців відпочивають у затишній кімнаті" width="1920" height="1080" decoding="async" />
+            </div>
+          </div>
+          <div class="gallery-bar">
+            <p class="gallery-caption" aria-live="polite">
+              <span class="gallery-count" data-gallery-count>01 / 04</span>
+            </p>
+            <div class="gallery-nav">
+              <button type="button" class="btn btn-icon" data-gallery-prev aria-label="Попереднє фото"><span data-px="arrow-left"></span></button>
+              <div class="gallery-thumbs">
+                <button type="button" class="thumb" data-src="/static/img/main-2.webp" aria-pressed="true">
+                  <img src="/static/img/thumbs/main-2.webp" alt="Двоє гравців відпочивають у затишній кімнаті" width="90" height="60" loading="lazy" decoding="async" />
+                </button>
+                <button type="button" class="thumb" data-src="/static/img/main-1.webp" aria-pressed="false">
+                  <img src="/static/img/thumbs/main-1.webp" alt="Замок із куполами серед вишневих дерев" width="90" height="60" loading="lazy" decoding="async" />
+                </button>
+                <button type="button" class="thumb" data-src="/static/img/main-3.webp" aria-pressed="false">
+                  <img src="/static/img/thumbs/main-3.webp" alt="Вовк на тлі заходу сонця" width="90" height="60" loading="lazy" decoding="async" />
+                </button>
+                <button type="button" class="thumb" data-src="/static/img/main-4.webp" aria-pressed="false">
+                  <img src="/static/img/thumbs/main-4.webp" alt="Гравець у польоті над зеленими пагорбами" width="90" height="60" loading="lazy" decoding="async" />
+                </button>
+              </div>
+              <button type="button" class="btn btn-icon" data-gallery-next aria-label="Наступне фото"><span data-px="arrow"></span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section features" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <h2 class="section-title" id="about-title"><span class="title-icon ti-yellow" data-px="star" aria-hidden="true"></span>Особливості</h2>
+        <ol class="feature-list">
+          <li>
+            <a class="feature" href={`${links.wiki}/mechanics/wordle`} target="_blank" rel="noopener noreferrer">
+              <span class="feature-num" aria-hidden="true">01</span>
+              <div class="feature-body">
+                <h3 class="feature-name">NTWordle</h3>
+                <p class="feature-text">Унікальна гра Wordle прямо в чаті Майнкрафта! Грай наодинці або загадуй слова іншим гравцям.</p>
+              </div>
+              <span class="feature-more">Детальніше <span data-px="arrow"></span></span>
+            </a>
+          </li>
+          <li>
+            <a class="feature" href={`${links.wiki}/mechanics/stick`} target="_blank" rel="noopener noreferrer">
+              <span class="feature-num" aria-hidden="true">02</span>
+              <div class="feature-body">
+                <h3 class="feature-name">Дебаг Стік</h3>
+                <p class="feature-text">Дозволяє переглядати властивості блоків та змінювати їх так само, як це робить ванільна відлагоджувальна палиця.</p>
+              </div>
+              <span class="feature-more">Детальніше <span data-px="arrow"></span></span>
+            </a>
+          </li>
+          <li>
+            <a class="feature" href={`${links.wiki}/mechanics/nicknames`} target="_blank" rel="noopener noreferrer">
+              <span class="feature-num" aria-hidden="true">03</span>
+              <div class="feature-body">
+                <h3 class="feature-name">Приховані нікнейми</h3>
+                <p class="feature-text">Для повного занурення в ігровий процес ми вимкнули відображення ніків над головами гравців.</p>
+              </div>
+              <span class="feature-more">Детальніше <span data-px="arrow"></span></span>
+            </a>
+          </li>
+          <li>
+            <a class="feature" href={`${links.wiki}/mechanics/stands`} target="_blank" rel="noopener noreferrer">
+              <span class="feature-num" aria-hidden="true">04</span>
+              <div class="feature-body">
+                <h3 class="feature-name">Стійки для обладунків</h3>
+                <p class="feature-text">Створюй унікальні декорації завдяки плагіну, що дозволяє налаштовувати будь-які пози для стійок.</p>
+              </div>
+              <span class="feature-more">Детальніше <span data-px="arrow"></span></span>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section top-players" aria-labelledby="top-title">
+      <div class="wrap">
+        <h2 class="section-title" id="top-title"><span class="title-icon" data-px="clock" aria-hidden="true"></span>Топ гравців</h2>
+        <p class="top-lead">Що більше годин у грі, то більша голова й ближче до центру.</p>
+        <ol class="top-cloud" data-top-cloud></ol>
+        <p class="top-error" data-top-error hidden><span class="px-ico" data-px="warn" aria-hidden="true"></span>Не вдалося завантажити</p>
+      </div>
+    </section>
+
+    <section class="section faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <h2 class="section-title" id="faq-title"><span class="title-icon ti-green" data-px="question" aria-hidden="true"></span>FAQ</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Скільки коштує прохідка?</summary>
+            <div class="faq-answer"><p>0 гривень. Прохідка безкоштовна.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>На який час дається прохідка?</summary>
+            <div class="faq-answer"><p>Назавжди.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Чи можна грати з піратки?</summary>
+            <div class="faq-answer"><p>Так.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Яка версія?</summary>
+            <div class="faq-answer"><p>{server.version}</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>На сервері є /sethome, привати тощо?</summary>
+            <div class="faq-answer"><p>Ні, на сервері немає приватів. Але якщо у вас вкрадуть речі, порушника буде забанено, а речі вам повернуть.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Як почати грати?</summary>
+            <div class="faq-answer"><p>Подати заявку в нашому <a href={links.discord} target="_blank" rel="noopener noreferrer">Discord</a>.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Як отримати допомогу адміністрації?</summary>
+            <div class="faq-answer"><p>У <a href={links.discord} target="_blank" rel="noopener noreferrer">Discord</a> є канал для всіх технічних проблем — #Допомога. Пишемо туди з описом проблеми і просто чекаємо.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Я можу зайти і грати з телефону?</summary>
+            <div class="faq-answer"><p>Ні.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="wrap">
+        <div class="cta-box">
+          <span class="cta-note" data-px="note" aria-hidden="true"></span>
+          <span class="sparkle cta-sp-1" data-px="sparkle" aria-hidden="true"></span>
+          <span class="sparkle cta-sp-2" data-px="sparkle" aria-hidden="true"></span>
+          <div class="cta-text">
+            <h2 id="cta-title">Заявки приймаємо в Discord</h2>
+            <p>Натисніть «Подати заявку» в каналі заявок на нашому Discord-сервері. Відповідь бот надішле в особисті повідомлення.</p>
+          </div>
+          <a class="btn" href={links.discord} target="_blank" rel="noopener noreferrer">Відкрити Discord <span class="btn-arrow" data-px="arrow"></span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Fragment slot="end">
+    <div class="toast" data-copy-toast aria-hidden="true">
+      <div class="toast-in">
+        <span class="toast-icon" data-px="star"></span>
+        <p class="toast-text"><b>Досягнення отримано!</b><span>Адреса вже в кишені</span></p>
+      </div>
+    </div>
+  </Fragment>
+</Base>

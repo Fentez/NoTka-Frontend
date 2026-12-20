@@ -1,0 +1,35 @@
+---
+import DiscordLogo from "./DiscordLogo.astro";
+import { config } from "../config";
+import { linkAttrs } from "../lib/links";
+
+interface Props {
+  current?: string;
+}
+
+const { current } = Astro.props;
+---
+<nav class="dock" aria-label="Меню">
+  <a class="dock-btn dock-account" href="/account/" aria-label="Особистий кабінет" {...linkAttrs("/account/", current === "account")}>
+    <span class="dock-ico" data-px="person" aria-hidden="true"></span>
+  </a>
+  <a class="dock-btn dock-discord" href={config.links.discord} {...linkAttrs(config.links.discord)} aria-label="Discord-сервер NoTka">
+    <DiscordLogo />
+  </a>
+  <a class="dock-logo" href="/" aria-label="Головна сторінка NoTka">
+    <img src="/static/img/logo.webp" alt="" width="40" height="40" />
+  </a>
+  <button class="dock-btn theme-toggle" type="button" data-theme-toggle aria-label="Темна тема" aria-pressed="false">
+    <span class="icon-moon" data-px="moon"></span>
+    <span class="icon-sun" data-px="sun"></span>
+  </button>
+  <button class="dock-btn dock-burger" type="button" popovertarget="dock-menu" aria-controls="dock-menu" aria-expanded="false" aria-label="Сторінки сайту">
+    <span class="dock-ico ico-burger" data-px="burger" aria-hidden="true"></span>
+    <span class="dock-ico ico-cross" data-px="cross" aria-hidden="true"></span>
+  </button>
+  <div class="dock-menu" id="dock-menu" popover>
+    {config.menu.map((item) => (
+      <a href={item.href} {...linkAttrs(item.href, item.id === current)}><span class="dock-ico" data-px={item.icon} aria-hidden="true"></span>{item.label}</a>
+    ))}
+  </div>
+</nav>

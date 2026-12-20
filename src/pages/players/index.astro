@@ -1,0 +1,86 @@
+---
+import Base from "../../layouts/Base.astro";
+import { config } from "../../config";
+
+const { links } = config;
+---
+<Base
+  title="NoTka │ Гравці"
+  description="Гравці Minecraft-сервера NoTka: учасники спільноти, їхня ігрова статистика, спонсори та профілі зі скінами."
+  path="/players/"
+  styles={["/static/css/pages/players.css"]}
+  fontAwesome
+  current="players"
+>
+  <main id="main">
+    <div class="players-layout anim-fade-up">
+      <div class="players-sidebar">
+        <h1 class="sidebar-title"><span class="title-icon is-small ti-blue" data-px="head" aria-hidden="true"></span>Гравці</h1>
+
+        <fieldset class="players-controls" disabled aria-describedby="filters-hint">
+          <div class="filter-group">
+            <button type="button" class="select-trigger" aria-label="Сортування: за часом у грі (більше)">
+              <span class="select-value">За часом (більше)</span>
+              <span class="px-ico" data-px="chevron" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="filter-group" role="group" aria-labelledby="filters-label">
+            <span class="filter-label" id="filters-label">Фільтри</span>
+            <label class="custom-checkbox">
+              <input type="checkbox" value="default" />
+              <span class="checkmark" aria-hidden="true"></span>
+              Гравець
+            </label>
+            <label class="custom-checkbox">
+              <input type="checkbox" value="owner" />
+              <span class="checkmark" aria-hidden="true"></span>
+              Власник
+            </label>
+            <label class="custom-checkbox">
+              <input type="checkbox" value="sponsor" />
+              <span class="checkmark" aria-hidden="true"></span>
+              Спонсор
+            </label>
+            <label class="custom-checkbox">
+              <input type="checkbox" value="online" />
+              <span class="checkmark" aria-hidden="true"></span>
+              Зараз онлайн
+            </label>
+          </div>
+        </fieldset>
+
+        <p class="filters-hint" id="filters-hint">
+          <span class="px-ico" data-px="info" aria-hidden="true"></span>
+          <span>Пошук і фільтри запрацюють, щойно сервер повернеться онлайн.</span>
+        </p>
+      </div>
+
+      <section class="players-main" aria-label="Список гравців">
+        <div class="search-header">
+          <div class="search-wrapper">
+            <span class="px-ico" data-px="search" aria-hidden="true"></span>
+            <input type="text" placeholder="Пошук гравця за ніком..." aria-label="Пошук гравця за ніком" disabled />
+          </div>
+
+          <p class="stats-counter">
+            Всього гравців: <b>—</b> • Спонсорів: <b>—</b> • Оновлено: <b>сервер офлайн</b>
+          </p>
+        </div>
+
+        <div class="notice-card">
+          <div class="sleep-icon" aria-hidden="true">
+            <div class="notice-icon" data-px="moon"></div>
+          </div>
+          <h2 class="notice-title">Сервер офлайн</h2>
+          <p class="notice-text">
+            Дані гравців наразі недоступні, оскільки ігровий сервер вимкнено або тривають технічні роботи.
+          </p>
+          <a href={links.discord} class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-discord" aria-hidden="true"></i> Дізнатися статус у Discord
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+</Base>

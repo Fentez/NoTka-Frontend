@@ -1,0 +1,31 @@
+---
+import Base from "../../layouts/Base.astro";
+import DiscordLogo from "../../components/DiscordLogo.astro";
+import { config } from "../../config";
+
+const { links } = config;
+---
+<Base
+  title="NoTka │ Вхід у кабінет"
+  description="Вхід в особистий кабінет гравця NoTka."
+  noindex
+  styles={["/static/css/pages/account.css"]}
+  current="account"
+>
+  <main id="main">
+    <section class="login" aria-labelledby="login-title">
+      <div class="login-card anim-fade-up">
+        <span class="title-icon login-icon" data-px="person" aria-hidden="true"></span>
+        <h1 class="login-title" id="login-title">Вхід у кабінет</h1>
+        <button type="button" class="btn btn-discord login-btn" disabled>
+          <DiscordLogo />
+          Увійти через Discord
+        </button>
+      </div>
+      <p class="login-new">
+        Ще не граєте з нами?
+        <a href={links.discord} target="_blank" rel="noopener noreferrer">Подайте заявку в Discord</a>
+      </p>
+    </section>
+  </main>
+</Base>

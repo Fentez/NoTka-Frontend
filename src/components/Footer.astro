@@ -1,0 +1,32 @@
+---
+import { config } from "../config";
+import { linkAttrs } from "../lib/links";
+
+const { links } = config;
+const host = new URL(config.siteUrl).host;
+---
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <img src="/static/img/logo.webp" alt="" width="32" height="32" />
+      <span>NoTka</span>
+    </div>
+    <div class="foot-col">
+      <h2>Навігація</h2>
+      {config.menu.map((item) => <a href={item.href} {...linkAttrs(item.href)}>{item.label}</a>)}
+    </div>
+    <div class="foot-col">
+      <h2>Спільнота</h2>
+      <a href={links.discord} {...linkAttrs(links.discord)}>Discord</a>
+      <a href={links.tiktok} {...linkAttrs(links.tiktok)}>TikTok</a>
+    </div>
+    <div class="foot-col">
+      <h2>Моніторинги</h2>
+      {config.monitorings.map((m) => <a href={m.url} {...linkAttrs(m.url)}>{m.name}</a>)}
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <p>© 2025–<span data-current-year>{new Date().getFullYear()}</span> {host}</p>
+    <p>Сервер не пов’язаний з Mojang або Microsoft.</p>
+  </div>
+</footer>

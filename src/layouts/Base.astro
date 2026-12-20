@@ -1,0 +1,143 @@
+---
+// The frame of every page. Slots: "head-start" before the icons, "head" at the end of <head>, "end" after the footer.
+import Header from "../components/Header.astro";
+import Dock from "../components/Dock.astro";
+import Footer from "../components/Footer.astro";
+import { config } from "../config";
+import { asset } from "../lib/asset";
+
+interface Library {
+  src: string;
+  integrity: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  noindex?: boolean;
+  preview?: boolean;
+  ogType?: string;
+  ogDescription?: string;
+  preconnect?: string[];
+  fontAwesome?: boolean;
+  styles?: string[];
+  libraries?: Library[];
+  scripts?: string[];
+  current?: string;
+  clouds?: boolean;
+}
+
+const {
+  title,
+  description,
+  path,
+  noindex = false,
+  preview = true,
+  ogType = "website",
+  ogDescription = description,
+  preconnect = [],
+  fontAwesome = false,
+  styles = [],
+  libraries = [],
+  scripts = [],
+  current,
+  clouds = true,
+} = Astro.props;
+
+const url = path && config.siteUrl + path;
+
+const SHARED_STYLES = [
+  "/static/css/variables.css",
+  "/static/css/base.css",
+  "/static/css/layout.css",
+  "/static/css/components.css",
+  "/static/css/animations.css",
+];
+const SHARED_SCRIPTS = ["/static/js/pixel-art.js", "/static/js/layout.js"];
+
+// What static/js reads from config.ts, through <script id="site-config">.
+const siteConfig = JSON.stringify({
+  server: config.server.address,
+  api: config.api,
+}).replace(/</g, "\\u003c");
+---
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {url && <link rel="canonical" href={url} />}
+    {noindex && <meta name="robots" content="noindex" />}
+
+    {preview && (
+      <Fragment>
+        <meta property="og:type" content={ogType} />
+        <meta property="og:site_name" content="NoTka" />
+        <meta property="og:locale" content="uk_UA" />
+        {url && <meta property="og:url" content={url} />}
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={ogDescription} />
+        <meta property="og:image" content={`${config.siteUrl}/static/img/og_main_image.jpg`} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="NoTka — ванільний Minecraft-сервер" />
+        <meta name="twitter:card" content="summary_large_image" />
+      </Fragment>
+    )}
+    <slot name="head-start" />
+
+    <meta name="theme-color" content="#d8eaff" data-light="#d8eaff" data-dark="#161335" />
+    <link rel="icon" href="/static/favicons/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/static/favicons/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/static/favicons/apple-touch-icon.png" />
+    <link rel="manifest" href="/static/favicons/site.webmanifest" />
+
+    <script is:inline>
+      // Apply the saved (or system) theme before the first paint to avoid a flash.
+      (function () {
+        var root = document.documentElement;
+        var saved = null;
+        root.classList.add("js");
+        try { saved = localStorage.getItem("theme"); } catch (e) {}
+        if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          root.setAttribute("data-theme", "dark");
+          var meta = document.querySelector('meta[name="theme-color"]');
+          meta.setAttribute("content", meta.getAttribute("data-dark"));
+        }
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    {preconnect.map((origin) => <link rel="preconnect" href={origin} crossorigin />)}
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Tiny5&family=Unbounded:wght@500;700&display=swap" />
+    {fontAwesome && (
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    )}
+
+    {[...SHARED_STYLES, ...styles].map((href) => <link rel="stylesheet" href={asset(href)} />)}
+
+    <script is:inline type="application/json" id="site-config" set:html={siteConfig}></script>
+    {libraries.map((lib) => <script is:inline src={lib.src} integrity={lib.integrity} crossorigin="anonymous" defer></script>)}
+    {[...SHARED_SCRIPTS, ...scripts].map((src) => <script is:inline src={asset(src)} defer></script>)}
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти до вмісту</a>
+
+    <Header current={current} clouds={clouds} />
+    <Dock current={current} />
+
+    <slot />
+
+    <Footer />
+
+    <button type="button" id="back-to-top" class="btn btn-icon" title="Вгору" aria-label="Прокрутити вгору">
+      <span class="btn-arrow up-arrow" data-px="up"></span>
+    </button>
+    <slot name="end" />
+  </body>
+</html>

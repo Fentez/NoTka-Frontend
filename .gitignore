@@ -1,0 +1,7 @@
+# Installed packages and the built site: npm install and npm run build make them again.
+node_modules/
+dist/
+.astro/
+
+# Test pages of the styles: kept on this PC only, never published.
+/public/lab/
