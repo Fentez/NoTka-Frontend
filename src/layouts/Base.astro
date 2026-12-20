@@ -46,6 +46,7 @@ const {
 } = Astro.props;
 
 const url = path && config.siteUrl + path;
+const analytics = config.analyticsToken && process.env.GITHUB_ACTIONS === "true";
 
 const SHARED_STYLES = [
   "/static/css/variables.css",
@@ -139,5 +140,8 @@ const siteConfig = JSON.stringify({
       <span class="btn-arrow up-arrow" data-px="up"></span>
     </button>
     <slot name="end" />
+    {analytics && (
+      <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: config.analyticsToken })}></script>
+    )}
   </body>
 </html>
